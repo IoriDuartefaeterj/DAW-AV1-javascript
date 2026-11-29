@@ -5,7 +5,6 @@ $perguntas = lerDados(FILE_PERGUNTAS);
 $metodo = $_SERVER['REQUEST_METHOD'];
 
 if ($metodo === 'GET') {
-    // Requisito 6: Listar UMA pergunta (?id=...)
     if (isset($_GET['id']) && $_GET['id'] !== '') {
         $id = (int)$_GET['id'];
         foreach ($perguntas as $p) {
@@ -16,7 +15,6 @@ if ($metodo === 'GET') {
         responderJson(['erro' => 'Pergunta não encontrada.'], 404);
     }
 
-    // Requisito 5: Listar TODAS as perguntas
     responderJson(['perguntas' => $perguntas]);
 }
 
@@ -28,7 +26,6 @@ if ($metodo === 'POST') {
 
     $acao = $input['acao'] ?? '';
 
-    // Requisito 7: Excluir pergunta e respostas
     if ($acao === 'excluir') {
         $id = (int)($input['id'] ?? 0);
         $antes = count($perguntas);
@@ -45,7 +42,6 @@ if ($metodo === 'POST') {
         ]);
     }
 
-    // Requisitos 1, 2, 3 e 4: Criar / Alterar (múltipla escolha ou texto)
     $tipo = $input['tipo'] ?? 'multipla_escolha';
     $enunciado = trim($input['enunciado'] ?? '');
 
